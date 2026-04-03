@@ -1,6 +1,8 @@
 package com.example.first_app;
 
 import android.os.Bundle;
+import android.widget.Adapter;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -13,7 +15,20 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.first_app.dataaccess.Student;
+import com.example.first_app.dataaccess.StudentDA;
+
+import java.io.FileNotFoundException;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
+
+    private ListView studentsLV;
+    private Spinner gradesSpinner;
+    private EditText nameEdtTxt;
+    private Button searchBtn;
+    private TextView resultsTxt;
+    private TextView titleTxt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,17 +45,21 @@ public class MainActivity extends AppCompatActivity {
         //set up view items
         setup();
 
+        //showing data in the list view
+        StudentDA studentDA = null;
+        try {
+            studentDA = new StudentDA();
+        } catch (FileNotFoundException e) {
+            resultsTxt.setText("Students Data File Can't be Found");
+        }
+        List<Student> allStudents = studentDA.getStudents();
+
+        ArrayAdapter<Student> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, allStudents);
+        studentsLV.setAdapter(adapter);
 
     }
 
     private void setup(){
-        ListView studentsLV;
-        Spinner gradesSpinner;
-        EditText nameEdtTxt;
-        Button searchBtn;
-        TextView resultsTxt;
-        TextView titleTxt;
-        TextView searchTxt;
 
         studentsLV = findViewById(R.id.studentsLV);
         gradesSpinner = findViewById(R.id.gradesSpinner);
@@ -48,7 +67,6 @@ public class MainActivity extends AppCompatActivity {
         searchBtn = findViewById(R.id.SearchBtn);
         resultsTxt = findViewById(R.id.resultsTxt);
         titleTxt = findViewById(R.id.titleTxt);
-        searchTxt = findViewById(R.id.searchTxt );
 
     }
 }
