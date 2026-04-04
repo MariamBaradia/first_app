@@ -2,6 +2,7 @@ package com.example.first_app.dataaccess;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -11,14 +12,13 @@ public class StudentDA {
 
     private List<Student> students = new ArrayList<>();
 
-    public StudentDA() throws FileNotFoundException {
+    public StudentDA(InputStream inputStream) throws FileNotFoundException {
         // reading the student data from a file when initializing the class
-        readStudentsFromFile("students.txt");
+        readStudentsFromFile(inputStream);
     }
 
-    private void readStudentsFromFile(String fileName) throws FileNotFoundException {
-        File file = new File(fileName);
-        Scanner in = new Scanner(file);
+    private void readStudentsFromFile(InputStream inputStream) throws FileNotFoundException {
+        Scanner in = new Scanner(inputStream);
         while(in.hasNext()){
             String[] tokens = in.nextLine().split(",");
             Student s = new Student(tokens[0], tokens[1], Integer.parseInt(tokens[2]));
@@ -50,6 +50,6 @@ public class StudentDA {
     }
 
     public List<Student> getStudents() {
-        return students;
+        return new ArrayList<>(students);
     }
 }

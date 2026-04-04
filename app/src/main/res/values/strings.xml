@@ -1,7 +1,9 @@
 <resources>
     <string name="app_name">first_app</string>
 
-    <array name="grade_ranges">
+    <string name="app_title">Students Grades App</string>
+    <string name="search_btn">Search</string>
+    <string-array name="grade_ranges">
         <item>All Grades</item>
         <item>90-100</item>
         <item>85-90</item>
@@ -9,5 +11,5 @@
         <item>60-75</item>
         <item>55</item>
         <item>50</item>
-    </array>
+    </string-array>
 </resources>
